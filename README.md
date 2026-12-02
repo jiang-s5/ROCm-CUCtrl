@@ -13,6 +13,30 @@ small CLI. C ABI, plain C, no third-party dependencies, no kernel changes.
 > this tool ended in **NO-GO** (research/negative_results.md). Use it to build and
 > measure your own policies, not as an accelerator.
 
+## Research purpose
+
+**ROCm-CUCtrl** lets researchers adjust the compute units available to integrated HIP
+workloads at runtime on supported AMD GPUs and verify the effective CU mask.
+**ETRS** investigated when and how to make such adjustments to improve throughput
+and latency for workloads sharing a GPU.
+
+ETRS did not meet its performance target in the tested scenarios. ROCm-CUCtrl can
+be used independently to test other scheduling policies. Researchers can compare
+shared CUs, static partitions, and dynamic switching, then use a same-mask rebuild
+as a control to measure the cost of switching. Mask readback confirms the applied
+configuration, and per-stage timing shows where the switching overhead comes from. See the
+[ETRS results](research/negative_results.md) and
+[ROCm-CUCtrl measurements](research/experimental_evidence.md).
+
+A milestone for the project is for an independent team to use ROCm-CUCtrl in its
+own experiments and describe how it was used in the paper's *Implementation* section.
+
+> We use ROCm-CUCtrl to dynamically adjust the compute units available to our HIP workloads on AMD GPUs.
+
+The aim is for researchers to reuse the same control mechanism and reproduce
+each other's experiments, much as [SpaceServe uses libsmctrl to apply its own
+scheduling decisions on NVIDIA GPUs](https://papers.neurips.cc/paper_files/paper/2025/file/720e7ebc49c84252abc0754dddf80976-Paper-Conference.pdf#page=25).
+
 ## What it does
 
 | Layer | You get |

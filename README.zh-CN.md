@@ -12,6 +12,27 @@
 
 完整文档为英文（README.md、docs/、research/），此处仅给出要点。
 
+## 科研定位与价值
+
+**ROCm-CUCtrl** 让研究者能够在受支持的 AMD GPU 上，动态调整已接入的 HIP
+工作负载可使用的计算单元，并验证实际生效的掩码。
+**ETRS** 研究何时调整计算资源，以及如何分配这些资源，才能改善共享 GPU 上工作负载的吞吐与延迟。
+
+ETRS 在已测试场景中没有达到预设的性能收益目标。ROCm-CUCtrl 可以独立用于验证新的
+调度策略。研究者可以比较共享计算单元、静态分区和动态切换，用同掩码重建作为对照，
+测量切换本身的代价。掩码回读确认实际配置，分阶段计时说明切换开销来自哪里。
+参见 [ETRS 实验结果](research/negative_results.md)和
+[ROCm-CUCtrl 实测数据](research/experimental_evidence.md)。
+
+一个重要的成功标准是，有独立研究团队在自己的实验中采用 ROCm-CUCtrl，并在论文的
+*Implementation* 部分记录它的用法。
+
+> We use ROCm-CUCtrl to dynamically adjust the compute units available to our HIP workloads on AMD GPUs.
+
+我们希望其他团队能用同一套控制机制验证自己的想法，并让读者复现实验。
+[SpaceServe 用 libsmctrl 在 NVIDIA GPU 上执行其调度决策](https://papers.neurips.cc/paper_files/paper/2025/file/720e7ebc49c84252abc0754dddf80976-Paper-Conference.pdf#page=25)，
+就是这类科研复用的一个实例。
+
 ## 组成
 
 | 层 | 内容 |
