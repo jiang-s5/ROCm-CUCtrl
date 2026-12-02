@@ -19,7 +19,7 @@
   {
    "check": "cuctrl list shows both servers",
    "ok": true,
-   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283267   0    recreate  0x000fffff  0x000fffff  0         0      - | 283308   0    recre"
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | <pid>   0    recreate  0x000fffff  0x000fffff  0         0      - | <pid>   0    recre"
   },
   {
    "check": "A starts at the full mask",
@@ -189,12 +189,12 @@
   {
    "check": "illegal mask 0x0 refused immediately",
    "ok": true,
-   "detail": "cuctrl: pid 283267: mask 0x0 rejected (runtime would silently bind the full mask)"
+   "detail": "cuctrl: pid <pid>: mask 0x0 rejected (runtime would silently bind the full mask)"
   },
   {
    "check": "illegal mask 0xffffffff refused immediately",
    "ok": true,
-   "detail": "cuctrl: pid 283267: mask has bits outside the physical mask"
+   "detail": "cuctrl: pid <pid>: mask has bits outside the physical mask"
   },
   {
    "check": "A unchanged after refusals, fails=0",

@@ -1,7 +1,7 @@
 PASS both llama-server instances healthy  [A=True B=True]
 PASS adapter attached in A (shim log: attach dev=0)
 PASS adapter attached in B
-PASS cuctrl list shows both servers  [PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283267   0    recreate  0x000fffff  0x000fffff  0         0      - | 283308   0    recre]
+PASS cuctrl list shows both servers  [PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | <pid>   0    recreate  0x000fffff  0x000fffff  0         0      - | <pid>   0    recre]
 PASS A starts at the full mask
 PASS A baseline: 96 tokens, deterministic
 PASS B baseline: 96 tokens, deterministic
@@ -38,8 +38,8 @@ token-timing stall  p50=12.8 p95=14.4 p99=14.8 ms (baseline median ITL A 8.3 / B
 PASS idle server: no GPU submission -> no safe point -> honest timeout (ERR -41)  [5.0 s]
 PASS A unchanged after the timed-out request
 PASS B unaffected by A (independent processes)
-PASS illegal mask 0x0 refused immediately  [cuctrl: pid 283267: mask 0x0 rejected (runtime would silently bind the full mask)]
-PASS illegal mask 0xffffffff refused immediately  [cuctrl: pid 283267: mask has bits outside the physical mask]
+PASS illegal mask 0x0 refused immediately  [cuctrl: pid <pid>: mask 0x0 rejected (runtime would silently bind the full mask)]
+PASS illegal mask 0xffffffff refused immediately  [cuctrl: pid <pid>: mask has bits outside the physical mask]
 PASS A unchanged after refusals, fails=0
 PASS set A -> 0x3ff while a request is running  [OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=5457.9 readback_us=2.9 commit_us=6.3 destro]
 PASS reset A -> full while the request is running  [OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=7238.5 create_us=5189.3 readback_us=1.4 commit_us=3.3 des]

@@ -24,6 +24,7 @@ SOFTWARE.
 
 The file adapters/llama.cpp/cuctrl_adapter.patch is a modification of
 ggml/src/ggml-cuda/common.cuh from llama.cpp (https://github.com/ggml-org/llama.cpp),
-which is distributed under the MIT License, Copyright (c) 2023-2024 The ggml authors.
+which is distributed under the MIT License, Copyright (c) 2023-2026 The ggml authors.
+See adapters/llama.cpp/LICENSE for the upstream license at revision 311d4211.
 Apply it only to a clean copy of that source; the original license applies to the
 combined file.

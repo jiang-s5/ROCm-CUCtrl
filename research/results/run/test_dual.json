@@ -4,7 +4,7 @@
   {
    "check": "list shows both managed processes",
    "ok": true,
-   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  0         0      - | 283066   0    pool "
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | <pid>   0    recreate  0x000fffff  0x000fffff  0         0      - | <pid>   0    pool "
   },
   {
    "check": "A status: full mask",
@@ -59,17 +59,17 @@
   {
    "check": "illegal mask 0x0 refused (ERR -10)",
    "ok": true,
-   "detail": "cuctrl: pid 283060: mask 0x0 rejected (runtime would silently bind the full mask)"
+   "detail": "cuctrl: pid <pid>: mask 0x0 rejected (runtime would silently bind the full mask)"
   },
   {
    "check": "illegal mask 0xffffffff refused (ERR -11)",
    "ok": true,
-   "detail": "cuctrl: pid 283060: mask has bits outside the physical mask"
+   "detail": "cuctrl: pid <pid>: mask has bits outside the physical mask"
   },
   {
    "check": "illegal mask 0x100000 refused (ERR -11)",
    "ok": true,
-   "detail": "cuctrl: pid 283060: mask has bits outside the physical mask"
+   "detail": "cuctrl: pid <pid>: mask has bits outside the physical mask"
   },
   {
    "check": "A unchanged after refusals, fails=0",
@@ -79,12 +79,12 @@
   {
    "check": "pool: mask outside the pool refused (ERR -40)",
    "ok": true,
-   "detail": "cuctrl: pid 283066: not found (pool mask / device / pid)"
+   "detail": "cuctrl: pid <pid>: not found (pool mask / device / pid)"
   },
   {
    "check": "unknown pid -> error",
    "ok": true,
-   "detail": "cuctrl: pid 999999: not found (pool mask / device / pid)"
+   "detail": "cuctrl: pid <pid>: not found (pool mask / device / pid)"
   },
   {
    "check": "concurrent set on A and B both succeed",
@@ -94,7 +94,7 @@
   {
    "check": "unattached device refused immediately (ERR -40)",
    "ok": true,
-   "detail": "0.02 s cuctrl: pid 283060: not found (pool mask / device / pid)"
+   "detail": "0.02 s cuctrl: pid <pid>: not found (pool mask / device / pid)"
   },
   {
    "check": "worker A paused (no safe points)",
@@ -134,17 +134,17 @@
   {
    "check": "SIGKILLed worker leaves a stale socket that list flags",
    "ok": true,
-   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no"
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | <pid>   0    recreate  0x000fffff  0x000fffff  5         0      - | <pid>   (stale: no"
   },
   {
    "check": "list --prune removes the stale socket",
    "ok": true,
-   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no"
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | <pid>   0    recreate  0x000fffff  0x000fffff  5         0      - | <pid>   (stale: no"
   },
   {
    "check": "control of a dead pid fails cleanly",
    "ok": true,
-   "detail": "cuctrl: pid 283066: not found (pool mask / device / pid)"
+   "detail": "cuctrl: pid <pid>: not found (pool mask / device / pid)"
   },
   {
    "check": "graceful (SIGTERM) exit removes A's socket",

@@ -3,8 +3,8 @@
 **Scope (read-only; nothing below was modified, moved or deleted):**
 `<ETRS-001 dir>/` (99 files incl. `gate02/`), the local copy of the Gate-02 sources,
 and two things discovered during the audit: the working-tree modifications in the user's
-llama.cpp checkout (`common.cuh` + three backups) and the pre-ETRS patch scripts in
-`~/llama_dynamic_cu_20260910/` dated 2026-09-10.
+llama.cpp checkout (`common.cuh` + three backups) and the pre-ETRS patch scripts
+dated 2026-09-10.
 
 ## 1. Lineage (what exists, in order)
 
@@ -16,7 +16,7 @@ llama.cpp checkout (`common.cuh` + three backups) and the pre-ETRS patch scripts
 | 2026-12-02 | ETRS-001 Gate 01 → `common.cuh.gate01` | 1807 | word count from `multiProcessorCount`, readback logging (`DYNAMIC_STREAM_*` events), `cumask_redirect.c` (LD_PRELOAD `fopen` redirect so two instances can be addressed separately), harness + capability report |
 | 2026-12-02 | ETRS-001 Gate 02 → current `common.cuh` | 1896 | safety-hardened `switch_cumask()` (sync → create → readback → commit → destroy, stage timing, fail counter), nonce/sham rebuild, no-retry guard, frozen SLO harness, oracle replay, NO-GO decision |
 
-All of it is **uncommitted working-tree state** in `~/llama.cpp` (`git status`: ` M common.cuh`,
+All of it is **uncommitted working-tree state** in a local llama.cpp checkout (`git status`: ` M common.cuh`,
 plus untracked `.bak/.bak2/.gate01`). The Gate-02 patch (`gate02/safety_patch.diff`, 11 KB,
 and `gate01_state_full_patch.diff`, 219 lines) is the only self-contained description of the
 final state.
@@ -63,4 +63,4 @@ Historical values (360 switches, switch total p50 7.3 ms, clean stall 8.9 ms, co
 p50 67 ms) were produced by the file-poll implementation on the same GPU and are **not**
 performance claims for ROCm-CUCtrl. The tool's own measurements (research/experimental_evidence.md):
 recreate switch p50 **6.7 ms**, pool switch **0.2–10 µs**, command→effective p50 **10.4 ms**
-(recreate) / **6.0 ms** (pool-event), 39/39 hardware checks, 32/32 dual-process checks.
+(recreate) / **6.0 ms** (pool-event), 39/39 hardware checks, 31/31 dual-process checks (see [the test log](results/run/test_dual.txt)).

@@ -17,6 +17,28 @@ __pycache__/
 /results_run.log
 *.gguf
 
+# Local authentication files
+.env
+.env.*
+.ssh/
+.git-credentials
+.netrc
+_netrc
+id_dsa
+id_ecdsa
+id_ecdsa_sk
+id_ed25519
+id_ed25519_sk
+id_rsa
+id_*.pub
+authorized_keys*
+known_hosts*
+*.key
+*.pem
+*.ppk
+*.pfx
+*.p12
+
 # editor / OS
 .vscode/
 .idea/

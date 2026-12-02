@@ -11,31 +11,27 @@ uploaded as a whole.
 
 | Pattern | Files | Disposition |
 |---|---|---|
-| user name (the account name) | 53 | never copied; sanitised summaries only |
-| home path `/home/<user>/…` | 52 | idem |
-| host names (`SHC2-…`, `aup-…`) | 5 / 3 / 1 | idem |
-| model path `…/llama_dynamic_cu_…/Qwen3-0.6B-BF16.gguf` | 31 | the GGUF is a 1.5 GB third-party model (Qwen3, Apache-2.0) – not redistributable here; test scripts take `--model` with no default |
-| API keys / tokens / private keys | **0** (matches for `sk-` were `mask-effective`, `mask-numeric`) | – |
-| IP addresses | only `127.0.0.1` | harmless |
-| logs with pids/ports | many | not shipped |
-| `environment.json` (host, alt host, login node) | 1 | not shipped |
+| account names | 53 | sanitised summaries only |
+| home directory paths | 52 | sanitised summaries only |
+| host names | 5 / 3 / 1 | sanitised summaries only |
+| local model paths | 31 | test scripts take `--model` with no default |
+| IP addresses | loopback only | used for local testing |
+| logs with pids/ports | many | retained with historical assets |
+| historical environment metadata | 1 | retained with historical assets |
 
-Also discovered: `~/llama_dynamic_cu_20260910/` (patch scripts, `RESULTS_step1_5.txt` with
-host + user) and uncommitted changes/backups inside the user's llama.cpp clone. All left
-untouched; none copied.
+Older patch scripts, a results file with machine details, and a local llama.cpp
+checkout with uncommitted changes and backups stayed with the historical assets.
 
-**What the repository contains from the past:** numbers and facts, rewritten into
-`research/*.md` without host names, user names, paths or raw logs. Fresh measurement
-logs in `research/results/run/` were passed through `scripts/sanitize_results.sh`
-(`grep` for `/home/`, host names, model path → no hits; pids replaced where they appear
-as `pid=` / socket names; bare pids in `cuctrl list` output are harmless).
+The repository includes historical measurements and context in `research/*.md`.
+The reference run in `research/results/run/` contains newer measurements. Its
+process IDs are redacted in socket paths, status output, error messages and
+`cuctrl list` excerpts.
 
 ## 2. New code — review checklist
 
 | Item | Result |
 |---|---|
 | hard-coded hosts / users / paths | none in `src/`, `include/`, `examples/`, `tests/`, `benchmarks/`, `adapters/`; scripts take arguments, only `/opt/rocm` is a default ROCm prefix |
-| credentials / tokens | none |
 | env variables introduced | `CUCTRL_SHIM`, `CUCTRL_INITIAL_MASK`, `CUCTRL_MODE`, `CUCTRL_POOL_MASKS`, `CUCTRL_LOG`, `CUCTRL_SET_TIMEOUT_MS`, `CUCTRL_COUNT_SAFE_POINTS` – none secret |
 | files written at runtime | `${XDG_RUNTIME_DIR:-/tmp/cuctrl-<uid>}/<pid>.sock` (dir `0700`, socket `0600`, owner-checked), stderr log lines |
 | build artefacts | `build/`, `results/` ignored by `.gitignore`; `research/results/` holds text/JSON only (no binaries) |
@@ -62,7 +58,6 @@ No third-party code was re-licensed; no "AMD first / ROCm first / first ever" cl
 
 ## 4. Repository hygiene
 
-* Git identity in the local repo is the placeholder `cuctrl-dev <cuctrl-dev@users.noreply.github.com>` – **replace before the first public commit**.
 * `.gitattributes` forces LF; `.gitignore` excludes `build/`, `results/` (top-level scratch), `__pycache__`, `*.so`, `*.o`, and the clean llama.cpp export's backup name.
 * The llama.cpp export used for validation lives outside the repository; its instrumented debug build (an `fprintf` counter) was **not** propagated to `apply_adapter.py` – the shipped adapter contains no instrumentation (`grep -c cuctrl-adapter adapters/llama.cpp/apply_adapter.py` → 0).
 * Facts marked **unverified** in `RELATED_PROJECTS.md` (libsmctrl details, amdsmi partitioning) must be re-checked before being cited in a paper.
@@ -72,9 +67,8 @@ No third-party code was re-licensed; no "AMD first / ROCm first / first ever" cl
 **Conditionally ready for open source** (as a source release, no binaries):
 
 1. owner confirms the MIT choice and the ownership of the historical material (nothing of it is included, but the narrative references it);
-2. replace the placeholder git identity;
-3. re-verify the two unverified external facts or drop them;
-4. do not publish `ETRS-001/` raw data without a separate review (host names, user paths, model path).
+2. re-verify the two unverified external facts or drop them;
+3. review the ETRS-001 raw data separately before considering it for publication.
 
 Security-wise the tool's attack surface is: a same-user Unix socket with peer-credential
 checks and a user-provided `dlopen()` path. There is no network listener, no privileged
