@@ -1,0 +1,28 @@
+{
+  "tool": "cuctrl_bench",
+  "timestamp_utc": "2026-12-02T04:20:06Z",
+  "mode": "recreate",
+  "sham": true,
+  "via_socket": false,
+  "environment": {"device": 0, "name": "AMD Radeon 8060S Graphics", "gcn_arch": "gfx1151", "hip_runtime_version": 71526333, "hip_mp_count": 20, "mask_width": 20, "full_mask": "0x000fffff", "half_mask": "0x000003ff"},
+  "workload": {"step_ms_target": 8.0, "step_ms_full_median": 6.628, "step_ms_half_median": 13.103, "grid": 160, "block": 256, "iters": 342286},
+  "n_switches": 40,
+  "fails": 0,
+  "readback_all_match": true,
+  "checksum_identical": true,
+  "switch_us": {
+    "total": {"p50": 6730.6, "p95": 7478.9, "p99": 7671.6, "mean": 6546.1},
+    "sync": {"p50": 0.2, "p95": 0.2, "p99": 0.3, "mean": 0.2},
+    "create": {"p50": 4441.7, "p95": 4927.2, "p99": 4946.6, "mean": 4373.6},
+    "readback": {"p50": 0.7, "p95": 0.9, "p99": 1.0, "mean": 0.7},
+    "commit": {"p50": 0.1, "p95": 0.1, "p99": 0.2, "mean": 0.1},
+    "destroy": {"p50": 1975.9, "p95": 2668.6, "p99": 2824.3, "mean": 2171.5},
+    "fence": {"p50": 0.0, "p95": 0.0, "p99": 0.0, "mean": 0.0},
+    "_": 0},
+  "observed_ms": {
+    "stall": {"p50": 6.8, "p95": 7.5, "p99": 7.7, "mean": 6.6},
+    "gap": {"p50": 13.4, "p95": 14.1, "p99": 14.3, "mean": 13.2},
+    "step_full_median": 6.653,
+    "step_half_median": 0.000,
+    "_": 0}
+}

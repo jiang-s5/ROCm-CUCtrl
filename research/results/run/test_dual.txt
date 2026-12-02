@@ -1,0 +1,34 @@
+PASS list shows both managed processes  [PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  0         0      - | 283066   0    pool ]
+PASS A status: full mask  [0x000fffff]
+PASS B status: pool mode, full mask  [OK   pid=<pid>   abi=1   slots=1   uptime_s=1.4   safe_points=0   pending=0   channel=1   dev0=0   mode0=pool   mask0=0]
+PASS set A -> 0x3ff (low half)  [OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=1.2 create_us=6177.1 readback_us=2.9 commit_us=0.1 destroy_us=3094.2 fence_us]
+PASS set B -> 0xffc00 (high half)  [OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=2.0 create_us=0.0 readback_us=0.0 commit_us=0.1 destroy_us=0.0 fence_us=0.0 t]
+PASS A readback == 0x3ff  [0x000003ff]
+PASS B readback == 0xffc00  [0x000ffc00]
+PASS both workers observed their new masks in-process  [A=5 B=5 steps]
+     A compute step on the half mask: x1.71 of full (informational; clocks/co-scheduling vary)
+     B compute step on the half mask: x1.48 of full (informational)
+PASS both workers' compute steps are slower on the half mask (direction)
+PASS A results bit-identical across the switch
+PASS B results bit-identical across the switch
+PASS illegal mask 0x0 refused (ERR -10)  [cuctrl: pid 283060: mask 0x0 rejected (runtime would silently bind the full mask)]
+PASS illegal mask 0xffffffff refused (ERR -11)  [cuctrl: pid 283060: mask has bits outside the physical mask]
+PASS illegal mask 0x100000 refused (ERR -11)  [cuctrl: pid 283060: mask has bits outside the physical mask]
+PASS A unchanged after refusals, fails=0  [mask=0x000003ff fails=0]
+PASS pool: mask outside the pool refused (ERR -40)  [cuctrl: pid 283066: not found (pool mask / device / pid)]
+PASS unknown pid -> error  [cuctrl: pid 999999: not found (pool mask / device / pid)]
+PASS concurrent set on A and B both succeed  [{'b': 0, 'a': 0}]
+PASS unattached device refused immediately (ERR -40)  [0.02 s cuctrl: pid 283060: not found (pool mask / device / pid)]
+PASS worker A paused (no safe points)
+PASS server survives a client killed mid-wait; next set succeeds  [2.2 s]
+PASS A ends at full with fails=0 after the episode  [mask=0x000fffff fails=0]
+PASS reset A -> full  [OK mask=0x000fffff readback=0x000fffff sham=1 status=1 sync_us=0.0 create_us=0.0 readback_us=0.0 commit_us=0.0 destroy_u]
+PASS sham B (pool: same mask -> NOOP)  [OK mask=0x000fffff readback=0x000fffff sham=1 status=1 sync_us=0.0 create_us=0.0 readback_us=0.0 commit_us=0.0 destroy_us=0.0 fence_us=0.0 t]
+PASS sham A (real rebuild, same mask)  [OK mask=0x000fffff readback=0x000fffff sham=1 status=0 sync_us=0.4 create_us=6020.3 readback_us=3.4 commit_us=0.1 destroy_us=2781.6 fence_us=0.0 total_us=8805.8]
+PASS A's socket exists while A runs  [/run/user/<uid>/cuctrl/<pid>.sock]
+PASS SIGKILLed worker leaves a stale socket that list flags  [PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no]
+PASS list --prune removes the stale socket  [PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no]
+PASS control of a dead pid fails cleanly  [cuctrl: pid 283066: not found (pool mask / device / pid)]
+PASS graceful (SIGTERM) exit removes A's socket  [/run/user/<uid>/cuctrl/<pid>.sock]
+PASS A finished its loop cleanly after SIGTERM
+DUAL TESTS PASSED: 31/31 checks passed

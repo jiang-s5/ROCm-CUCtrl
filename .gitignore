@@ -1,0 +1,28 @@
+# build outputs
+build/
+build-*/
+cmake-build-*/
+*.o
+*.so
+*.so.*
+*.a
+*.dll
+*.dylib
+*.exe
+__pycache__/
+*.pyc
+
+# scratch results (the curated, sanitised reference run lives in research/results/)
+/results/
+/results_run.log
+*.gguf
+
+# editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# adapter backups created by apply_adapter.py inside a llama.cpp tree
+*.cuctrl_orig

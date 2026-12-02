@@ -1,0 +1,14 @@
+# Repository text is stored and checked out with LF endings (shell scripts run on Linux).
+* text=auto eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+*.c    text eol=lf
+*.h    text eol=lf
+*.cpp  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+*.patch text eol=lf
+*.gguf binary
+*.png  binary
+*.jpg  binary

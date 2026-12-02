@@ -1,0 +1,43 @@
+[cuctrl pid=<pid>] attach dev=0 slot=0 mode=recreate mask=0x000fffff readback=0x000fffff full=0x000fffff attach_us=14669 pool=- channel=/run/user/<uid>/cuctrl/<pid>.sock
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000003ff readback=0x000003ff sham=0 status=0 hip_err=0 sync_us=1.8 create_us=4602.6 readback_us=0.9 commit_us=0.2 destroy_us=1972.6 fence_us=0.0 total_us=6578.1 cmd_to_effective_us=4608.8
+PASS get_caps
+PASS cu_mask_supported (AMD Radeon 8060S Graphics gfx1151, runtime 71526333, mask bits 20)
+PASS mask_width >= 2
+PASS validate: reject 0x0
+PASS validate: reject bit above width
+PASS validate: accept full/half
+PASS validate: accept discontiguous (runtime binds it unchanged, see doctor)
+PASS stream_create(full)
+PASS stream_create readback == requested
+PASS switch full->half (in-flight work drained, sync_us=3244.3)
+PASS switch stats: stages measured (total=11602.5 us)
+PASS bit-identical results after full->half
+PASS handle changed after switch
+     step time full=4.10 ms half=6.57 ms -> x1.60 on half the CUs (compute-bound kernel)
+PASS switch half->full
+PASS bit-identical results after half->full
+PASS sham rebuild (FORCE, same mask)
+PASS same mask without FORCE -> NOOP
+PASS switch to 0x0 rejected by validation
+PASS NO_VALIDATE 0xffffffff -> E_READBACK (runtime truncated to full), old stream kept
+PASS NO_VALIDATE 0x0 -> E_READBACK (runtime would bind FULL), old stream kept
+PASS commit callback refusal -> E_COMMIT, rolled back
+PASS stream still usable after refused/failed switches
+PASS commit callback receives (old,new) and the slot is updated
+PASS switch back to full before pool tests
+PASS switch refused while capturing (E_CAPTURE), stream unchanged
+PASS switch works again after capture ends
+PASS pool_create {full, half, quarter} (create_us=15728.0 for 3 streams)
+PASS pool sync-fence : cross-stream dependency honoured (to=0x000003ff, 0 wrong values, fence/sync=1189.2 us)
+PASS pool event-fence: cross-stream dependency honoured (to=0x0000001f, 0 wrong values, fence/sync=48.8 us)
+PASS pool event-fence: cross-stream dependency honoured (to=0x000fffff, 0 wrong values, fence/sync=19.2 us)
+PASS pool_info reports current mask/readback
+PASS pool: mask outside pool -> E_NOT_FOUND
+PASS pool: same mask -> NOOP (nothing to rebuild)
+PASS HIP graph captured on pool stream A launched on pool stream B: results correct (0 wrong)
+PASS long loop: 60 switches, 0 failures, bit-identical every step (total p50=6344.4 us p99=7647.2 us)
+PASS shim attach (slot populated, socket=/run/user/<uid>/cuctrl/<pid>.sock)
+PASS shim switch_now(half) + current_mask
+PASS shim-managed stream produces identical results
+PASS shim detach
+HW TESTS PASSED: 39 passed, 0 failed, 0 skipped

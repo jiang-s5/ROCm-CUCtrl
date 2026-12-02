@@ -1,0 +1,63 @@
+node: <node>  date: 2026-12-02T04:20:01Z  switches: 40
+== recreate ==
+baseline step time: full=6.59 ms half=13.04 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us           6510.3     7309.4     7514.1     6442.3
+create_us          4359.2     4925.3     4952.8     4270.0
+destroy_us         2050.7     2586.5     2598.7     2171.1
+fence_us              0.0        0.0        0.0        0.0
+stall_ms              6.6        7.4        7.6        6.5
+observed step time during the loop: full=6.62 ms half=13.09 ms (baseline before the loop: 6.59 / 13.04 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+== pool ==
+baseline step time: full=6.58 ms half=13.02 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us              0.2        0.3        0.3        0.2
+create_us             0.0        0.0        0.0        0.0
+destroy_us            0.0        0.0        0.0        0.0
+fence_us              0.0        0.0        0.0        0.0
+stall_ms              0.0        0.0        0.1        0.0
+observed step time during the loop: full=6.58 ms half=13.02 ms (baseline before the loop: 6.58 / 13.02 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+== pool-event ==
+baseline step time: full=6.57 ms half=13.02 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us              9.2       11.9       15.3        9.7
+create_us             0.0        0.0        0.0        0.0
+destroy_us            0.0        0.0        0.0        0.0
+fence_us              9.1       11.8       15.2        9.6
+stall_ms              0.0        0.1        0.1        0.0
+observed step time during the loop: full=6.58 ms half=13.02 ms (baseline before the loop: 6.57 / 13.02 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+== recreate --sham ==
+baseline step time: full=6.63 ms half=13.10 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us           6730.6     7478.9     7671.6     6546.1
+create_us          4441.7     4927.2     4946.6     4373.6
+destroy_us         1975.9     2668.6     2824.3     2171.5
+fence_us              0.0        0.0        0.0        0.0
+stall_ms              6.8        7.5        7.7        6.6
+observed step time during the loop: full=6.65 ms half=0.00 ms (baseline before the loop: 6.63 / 13.10 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+== recreate --via-socket ==
+baseline step time: full=6.57 ms half=13.02 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us           6894.2     7436.8     7527.7     6687.9
+create_us          4723.4     5110.4     5116.2     4519.6
+destroy_us         2045.6     2475.5     2506.0     2167.0
+fence_us              0.0        0.0        0.0        0.0
+cmd_eff_us        10309.5    17566.6    17899.8    10589.4
+stall_ms              7.2        8.3        9.0        7.1
+observed step time during the loop: full=6.63 ms half=13.07 ms (baseline before the loop: 6.57 / 13.02 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+== pool-event --via-socket ==
+baseline step time: full=6.10 ms half=12.08 ms (x1.98 slower on half the CUs)
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+total_us              0.2        0.9        1.0        0.3
+create_us             0.0        0.0        0.0        0.0
+destroy_us            0.0        0.0        0.0        0.0
+fence_us              0.0        0.0        0.0        0.0
+cmd_eff_us         5276.8    11514.4    11800.1     5346.5
+stall_ms              0.3        2.2        2.8        0.5
+observed step time during the loop: full=6.14 ms half=12.12 ms (baseline before the loop: 6.10 / 12.08 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on

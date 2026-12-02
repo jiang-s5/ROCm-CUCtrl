@@ -1,0 +1,60 @@
+[cuctrl pid=<pid>] attach dev=0 slot=0 mode=recreate mask=0x000fffff readback=0x000fffff full=0x000fffff attach_us=18392 pool=- channel=/run/user/<uid>/cuctrl/<pid>.sock
+cuctrl_bench mode=recreate sham=1 via_socket=0 switches=40 step_ms=8.0 dev=0 AMD Radeon 8060S Graphics (gfx1151) runtime=71526333 mask_bits=20 full=0x000fffff half=0x000003ff
+baseline step time: full=6.63 ms half=13.10 ms (x1.98 slower on half the CUs)
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=1.1 create_us=5469.5 readback_us=1.5 commit_us=0.3 destroy_us=3039.7 fence_us=0.0 total_us=8512.1 cmd_to_effective_us=5479.1
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.3 create_us=3783.8 readback_us=0.7 commit_us=0.1 destroy_us=2063.4 fence_us=0.0 total_us=5848.4 cmd_to_effective_us=3787.5
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.3 create_us=4446.1 readback_us=0.8 commit_us=0.1 destroy_us=2642.3 fence_us=0.0 total_us=7089.6 cmd_to_effective_us=4448.2
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.3 create_us=4756.2 readback_us=0.7 commit_us=0.1 destroy_us=2710.0 fence_us=0.0 total_us=7467.2 cmd_to_effective_us=4758.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4757.4 readback_us=0.9 commit_us=0.1 destroy_us=2509.6 fence_us=0.0 total_us=7268.1 cmd_to_effective_us=4759.4
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4522.8 readback_us=0.7 commit_us=0.1 destroy_us=1898.2 fence_us=0.0 total_us=6421.9 cmd_to_effective_us=4524.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4081.2 readback_us=0.8 commit_us=0.0 destroy_us=1879.8 fence_us=0.0 total_us=5962.0 cmd_to_effective_us=4083.1
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4905.3 readback_us=0.9 commit_us=0.1 destroy_us=2573.1 fence_us=0.0 total_us=7479.6 cmd_to_effective_us=4907.3
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4773.6 readback_us=0.8 commit_us=0.2 destroy_us=1904.3 fence_us=0.0 total_us=6679.1 cmd_to_effective_us=4776.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4345.4 readback_us=0.7 commit_us=0.1 destroy_us=2501.8 fence_us=0.0 total_us=6848.1 cmd_to_effective_us=4347.1
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3564.3 readback_us=0.6 commit_us=0.1 destroy_us=2031.8 fence_us=0.0 total_us=5597.0 cmd_to_effective_us=3566.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4932.3 readback_us=0.7 commit_us=0.0 destroy_us=1914.5 fence_us=0.0 total_us=6847.7 cmd_to_effective_us=4933.9
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.1 create_us=4387.5 readback_us=0.7 commit_us=0.0 destroy_us=1981.1 fence_us=0.0 total_us=6369.5 cmd_to_effective_us=4389.2
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3697.9 readback_us=0.6 commit_us=0.1 destroy_us=1992.7 fence_us=0.0 total_us=5691.4 cmd_to_effective_us=3699.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4135.4 readback_us=0.7 commit_us=0.1 destroy_us=1865.9 fence_us=0.0 total_us=6002.3 cmd_to_effective_us=4137.2
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4883.0 readback_us=0.8 commit_us=0.1 destroy_us=2594.7 fence_us=0.0 total_us=7478.8 cmd_to_effective_us=4885.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4797.9 readback_us=0.8 commit_us=0.0 destroy_us=2553.0 fence_us=0.0 total_us=7351.8 cmd_to_effective_us=4799.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.1 create_us=4381.1 readback_us=0.5 commit_us=0.1 destroy_us=1872.7 fence_us=0.0 total_us=6254.4 cmd_to_effective_us=4382.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3538.8 readback_us=0.6 commit_us=0.0 destroy_us=1970.8 fence_us=0.0 total_us=5510.4 cmd_to_effective_us=3540.3
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.3 create_us=4633.0 readback_us=0.8 commit_us=0.1 destroy_us=2543.4 fence_us=0.0 total_us=7177.4 cmd_to_effective_us=4634.9
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4793.8 readback_us=0.7 commit_us=0.1 destroy_us=2592.7 fence_us=0.0 total_us=7387.4 cmd_to_effective_us=4795.5
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4289.4 readback_us=0.8 commit_us=0.0 destroy_us=1925.5 fence_us=0.0 total_us=6216.0 cmd_to_effective_us=4291.5
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3554.5 readback_us=0.8 commit_us=0.0 destroy_us=2012.2 fence_us=0.0 total_us=5567.7 cmd_to_effective_us=3556.4
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4927.0 readback_us=0.8 commit_us=0.1 destroy_us=1895.5 fence_us=0.0 total_us=6823.5 cmd_to_effective_us=4928.7
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4812.5 readback_us=0.7 commit_us=0.1 destroy_us=1989.3 fence_us=0.0 total_us=6802.7 cmd_to_effective_us=4814.2
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4492.9 readback_us=0.8 commit_us=0.1 destroy_us=2666.4 fence_us=0.0 total_us=7160.4 cmd_to_effective_us=4495.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3762.6 readback_us=0.8 commit_us=0.0 destroy_us=1888.8 fence_us=0.0 total_us=5652.4 cmd_to_effective_us=3764.5
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4924.2 readback_us=0.8 commit_us=0.1 destroy_us=1940.6 fence_us=0.0 total_us=6865.9 cmd_to_effective_us=4926.2
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4895.9 readback_us=0.8 commit_us=0.0 destroy_us=2897.4 fence_us=0.0 total_us=7794.4 cmd_to_effective_us=4897.8
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4390.4 readback_us=1.1 commit_us=0.0 destroy_us=2615.0 fence_us=0.0 total_us=7006.6 cmd_to_effective_us=4392.4
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3558.1 readback_us=0.6 commit_us=0.1 destroy_us=1945.0 fence_us=0.0 total_us=5503.9 cmd_to_effective_us=3559.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4614.9 readback_us=0.7 commit_us=0.1 destroy_us=2567.8 fence_us=0.0 total_us=7183.6 cmd_to_effective_us=4616.7
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4726.0 readback_us=0.6 commit_us=0.0 destroy_us=2575.9 fence_us=0.0 total_us=7302.8 cmd_to_effective_us=4727.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4020.6 readback_us=0.6 commit_us=0.0 destroy_us=1947.9 fence_us=0.0 total_us=5969.4 cmd_to_effective_us=4022.4
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3571.0 readback_us=0.7 commit_us=0.0 destroy_us=2134.1 fence_us=0.0 total_us=5705.9 cmd_to_effective_us=3572.9
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4696.1 readback_us=0.7 commit_us=0.1 destroy_us=1932.3 fence_us=0.0 total_us=6629.4 cmd_to_effective_us=4697.8
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4955.7 readback_us=0.6 commit_us=0.1 destroy_us=1956.7 fence_us=0.0 total_us=6913.3 cmd_to_effective_us=4957.3
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3671.7 readback_us=0.7 commit_us=0.1 destroy_us=1908.9 fence_us=0.0 total_us=5581.5 cmd_to_effective_us=3673.3
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4112.2 readback_us=0.7 commit_us=0.0 destroy_us=1850.1 fence_us=0.0 total_us=5963.2 cmd_to_effective_us=4113.8
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4088.8 readback_us=0.8 commit_us=0.1 destroy_us=1849.3 fence_us=0.0 total_us=5939.2 cmd_to_effective_us=4090.6
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4905.9 readback_us=0.7 commit_us=0.3 destroy_us=1960.5 fence_us=0.0 total_us=6867.7 cmd_to_effective_us=4907.9
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=3905.1 readback_us=0.7 commit_us=0.1 destroy_us=1911.3 fence_us=0.0 total_us=5817.4 cmd_to_effective_us=3907.0
+[cuctrl pid=<pid>] switch dev=0 mask=0x000fffff->0x000fffff readback=0x000fffff sham=1 status=0 hip_err=0 sync_us=0.2 create_us=4181.1 readback_us=0.7 commit_us=0.1 destroy_us=2600.1 fence_us=0.0 total_us=6782.1 cmd_to_effective_us=4182.9
+switches=40 fails=0 readback_all_match=1 checksum_identical=1
+metric                p50        p95        p99       mean
+total_us           6730.6     7478.9     7671.6     6546.1
+sync_us               0.2        0.2        0.3        0.2
+create_us          4441.7     4927.2     4946.6     4373.6
+readback_us           0.7        0.9        1.0        0.7
+commit_us             0.1        0.1        0.2        0.1
+destroy_us         1975.9     2668.6     2824.3     2171.5
+fence_us              0.0        0.0        0.0        0.0
+stall_ms              6.8        7.5        7.7        6.6
+gap_ms               13.4       14.1       14.3       13.2
+observed step time during the loop: full=6.65 ms half=0.00 ms (baseline before the loop: 6.63 / 13.10 ms)
+stall_ms = inter-boundary gap minus the step time expected for the mask the preceding step ran on
+wrote results/run/bench/bench_recreate_--sham.json

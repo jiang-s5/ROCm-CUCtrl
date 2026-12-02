@@ -1,0 +1,23 @@
+device 0: AMD Radeon 8060S Graphics (gfx1151) HIP runtime 71526333, mask bits=20 phys=0x000fffff global=0x000fffff supported=1
+validate: full=0 half=0 zero=-10(mask 0x0 rejected (runtime would silently bind the full mask)) 1<<width=-11(mask has bits outside the physical mask)
+workload: grid=160 block=256 iters=338866 (calibrated for ~8 ms at the full mask)
+A: create (full)           status=0 ok                                       mask=0x00000000->0x000fffff readback=0x000fffff sham=0
+                           total= 4139.0 us | sync=   0.0 create=4138.0 readback=  1.0 commit=  0.0 destroy=   0.0 fence=  0.0
+A: switch full->half       status=0 ok                                       mask=0x000fffff->0x000003ff readback=0x000003ff sham=0
+                           total=17552.5 us | sync=7115.8 create=5779.6 readback=  2.3 commit=  0.2 destroy=4654.6 fence=  0.0
+A: sham rebuild (half)     status=0 ok                                       mask=0x000003ff->0x000003ff readback=0x000003ff sham=1
+                           total= 8061.9 us | sync=   0.3 create=5061.1 readback=  1.6 commit=  0.0 destroy=2998.9 fence=  0.0
+A: switch half->half (no FORCE) status=1 (noop (mask unchanged))
+A: switch half->full       status=0 ok                                       mask=0x000003ff->0x000fffff readback=0x000fffff sham=0
+                           total= 6800.9 us | sync=   0.6 create=4511.6 readback=  0.7 commit=  0.0 destroy=2287.9 fence=  0.0
+A: checksums full=1777967612877.500000 half=1777967612877.500000 back=1777967612877.500000 identical=1 (switch_with_inflight_wall=54562.9 us)
+B: pool create {full,half,q} status=0 ok                                       mask=0x00000000->0x00000000 readback=0x00000000 sham=0
+                           total=16008.9 us | sync=   0.0 create=16006.4 readback=  2.5 commit=  0.0 destroy=   0.0 fence=  0.0
+B: pool switch -> half (sync) status=0 ok                                       mask=0x000fffff->0x000003ff readback=0x000003ff sham=0
+                           total=    3.3 us | sync=   3.2 create=   0.0 readback=  0.0 commit=  0.0 destroy=   0.0 fence=  0.0
+B: pool switch -> quarter (event) status=0 ok                                       mask=0x000003ff->0x0000001f readback=0x0000001f sham=0
+                           total=   24.6 us | sync=   0.0 create=   0.0 readback=  0.0 commit=  0.0 destroy=   0.0 fence= 24.5
+B: pool switch -> 0x1 (not in pool) status=-40 (not found (pool mask / device / pid))
+B: pool switch -> full     status=0 ok                                       mask=0x0000001f->0x000fffff readback=0x000fffff sham=0
+                           total=    0.3 us | sync=   0.2 create=   0.0 readback=  0.0 commit=  0.0 destroy=   0.0 fence=  0.0
+B: checksums half=1777967612877.500000 quarter=1777967612877.500000 identical=1

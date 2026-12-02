@@ -1,0 +1,474 @@
+{
+ "timestamp_utc": "2026-12-02T04:20:25Z",
+ "checks": [
+  {
+   "check": "both llama-server instances healthy",
+   "ok": true,
+   "detail": "A=True B=True"
+  },
+  {
+   "check": "adapter attached in A (shim log: attach dev=0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "adapter attached in B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cuctrl list shows both servers",
+   "ok": true,
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283267   0    recreate  0x000fffff  0x000fffff  0         0      - | 283308   0    recre"
+  },
+  {
+   "check": "A starts at the full mask",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A baseline: 96 tokens, deterministic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "B baseline: 96 tokens, deterministic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A and B produce identical text for the same prompt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 0 A: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 0 A: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 0 A: switch@32 to-low-half -> readback 0x000003ff",
+   "ok": true,
+   "detail": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4844.6 readback_us=1.6 commit_us=4.0 destro"
+  },
+  {
+   "check": "trial 0 A: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4737.3 readback_us=0.9 commit_us=2.5 destro"
+  },
+  {
+   "check": "trial 0 B: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 0 B: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 0 B: switch@32 to-high-half -> readback 0x000ffc00",
+   "ok": true,
+   "detail": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=5077.4 readback_us=3.8 commit_us=8.2 destro"
+  },
+  {
+   "check": "trial 0 B: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=3980.0 readback_us=1.1 commit_us=3.8 destro"
+  },
+  {
+   "check": "trial 1 A: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 1 A: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 1 A: switch@32 to-low-half -> readback 0x000003ff",
+   "ok": true,
+   "detail": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4494.0 readback_us=2.3 commit_us=4.3 destro"
+  },
+  {
+   "check": "trial 1 A: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=5010.5 readback_us=2.9 commit_us=13.0 destr"
+  },
+  {
+   "check": "trial 1 B: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 1 B: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 1 B: switch@32 to-high-half -> readback 0x000ffc00",
+   "ok": true,
+   "detail": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=4847.6 readback_us=1.2 commit_us=3.2 destro"
+  },
+  {
+   "check": "trial 1 B: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=4748.2 readback_us=1.5 commit_us=3.2 destro"
+  },
+  {
+   "check": "trial 2 A: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 2 A: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 2 A: switch@32 to-low-half -> readback 0x000003ff",
+   "ok": true,
+   "detail": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.3 create_us=4832.9 readback_us=1.0 commit_us=2.9 destro"
+  },
+  {
+   "check": "trial 2 A: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4044.2 readback_us=1.7 commit_us=3.5 destro"
+  },
+  {
+   "check": "trial 2 B: request completed (96 tokens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 2 B: output bit-identical to the no-switch baseline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "trial 2 B: switch@32 to-high-half -> readback 0x000ffc00",
+   "ok": true,
+   "detail": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.3 create_us=4650.6 readback_us=2.5 commit_us=4.1 destro"
+  },
+  {
+   "check": "trial 2 B: switch@64 back-to-full -> readback 0x000fffff",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4883.9 readback_us=1.0 commit_us=3.3 destro"
+  },
+  {
+   "check": "A: 6 switches, 0 failures",
+   "ok": true,
+   "detail": "OK   pid=<pid>   abi=1   slots=1   uptime_s=8.9   safe_points=6   pending=0   channel=1   dev0=0   mode0=recreate   mas"
+  },
+  {
+   "check": "B: 6 switches, 0 failures",
+   "ok": true,
+   "detail": "OK   pid=<pid>   abi=1   slots=1   uptime_s=8.2   safe_points=6   pending=0   channel=1   dev0=0   mode0=recreate   mas"
+  },
+  {
+   "check": "idle server: no GPU submission -> no safe point -> honest timeout (ERR -41)",
+   "ok": true,
+   "detail": "5.0 s"
+  },
+  {
+   "check": "A unchanged after the timed-out request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "B unaffected by A (independent processes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "illegal mask 0x0 refused immediately",
+   "ok": true,
+   "detail": "cuctrl: pid 283267: mask 0x0 rejected (runtime would silently bind the full mask)"
+  },
+  {
+   "check": "illegal mask 0xffffffff refused immediately",
+   "ok": true,
+   "detail": "cuctrl: pid 283267: mask has bits outside the physical mask"
+  },
+  {
+   "check": "A unchanged after refusals, fails=0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set A -> 0x3ff while a request is running",
+   "ok": true,
+   "detail": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=5457.9 readback_us=2.9 commit_us=6.3 destro"
+  },
+  {
+   "check": "reset A -> full while the request is running",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=7238.5 create_us=5189.3 readback_us=1.4 commit_us=3.3 des"
+  },
+  {
+   "check": "A output bit-identical across set+reset during the request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A still bit-identical after all switches",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "switches": [
+  {
+   "token": 32,
+   "label": "to-low-half",
+   "mask": 1023,
+   "t_send": 1796185214.8511217,
+   "t_done": 1796185214.8513255,
+   "reply": [
+    0,
+    "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4844.6 readback_us=1.6 commit_us=4.0 destroy_us=2367.4 fence_us=0.0 total_us=7218.0 cmd_to_effective_us=9650.6 switches=1 fails=0 shams=0 slots=1\n  switch total 7218.0 us (sync 0.4, create 4844.6, readback 1.6, commit 4.0, destroy 2367.4, fence 0.0); command->effective 9650.6 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4844.6 readback_us=1.6 commit_us=4.0 destroy_us=2367.4 fence_us=0.0 total_us=7218.0",
+   "readback": "0x000003ff",
+   "total_us": 7218.0,
+   "cmd_to_effective_us": 9650.6,
+   "max_gap_ms": 20.833969116210938,
+   "trial": 0,
+   "inst": "A",
+   "stall_ms": 12.531042098999023
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185215.317511,
+   "t_done": 1796185215.3176525,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4737.3 readback_us=0.9 commit_us=2.5 destroy_us=2084.9 fence_us=0.0 total_us=6826.1 cmd_to_effective_us=11259.1 switches=2 fails=0 shams=0 slots=1\n  switch total 6826.1 us (sync 0.4, create 4737.3, readback 0.9, commit 2.5, destroy 2084.9, fence 0.0); command->effective 11259.1 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4737.3 readback_us=0.9 commit_us=2.5 destroy_us=2084.9 fence_us=0.0 total_us=6826.1",
+   "readback": "0x000fffff",
+   "total_us": 6826.1,
+   "cmd_to_effective_us": 11259.1,
+   "max_gap_ms": 20.880699157714844,
+   "trial": 0,
+   "inst": "A",
+   "stall_ms": 12.57777214050293
+  },
+  {
+   "token": 32,
+   "label": "to-high-half",
+   "mask": 1047552,
+   "t_send": 1796185214.849071,
+   "t_done": 1796185214.8494427,
+   "reply": [
+    0,
+    "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=5077.4 readback_us=3.8 commit_us=8.2 destroy_us=2446.8 fence_us=0.0 total_us=7536.7 cmd_to_effective_us=8221.2 switches=1 fails=0 shams=0 slots=1\n  switch total 7536.7 us (sync 0.4, create 5077.4, readback 3.8, commit 8.2, destroy 2446.8, fence 0.0); command->effective 8221.2 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=5077.4 readback_us=3.8 commit_us=8.2 destroy_us=2446.8 fence_us=0.0 total_us=7536.7",
+   "readback": "0x000ffc00",
+   "total_us": 7536.7,
+   "cmd_to_effective_us": 8221.2,
+   "max_gap_ms": 21.107912063598633,
+   "trial": 0,
+   "inst": "B",
+   "stall_ms": 12.735366821289062
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185215.314838,
+   "t_done": 1796185215.3155107,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=3980.0 readback_us=1.1 commit_us=3.8 destroy_us=3129.1 fence_us=0.0 total_us=7114.4 cmd_to_effective_us=8448.9 switches=2 fails=0 shams=0 slots=1\n  switch total 7114.4 us (sync 0.4, create 3980.0, readback 1.1, commit 3.8, destroy 3129.1, fence 0.0); command->effective 8448.9 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=3980.0 readback_us=1.1 commit_us=3.8 destroy_us=3129.1 fence_us=0.0 total_us=7114.4",
+   "readback": "0x000fffff",
+   "total_us": 7114.4,
+   "cmd_to_effective_us": 8448.9,
+   "max_gap_ms": 21.493911743164062,
+   "trial": 0,
+   "inst": "B",
+   "stall_ms": 13.121366500854492
+  },
+  {
+   "token": 32,
+   "label": "to-low-half",
+   "mask": 1023,
+   "t_send": 1796185216.2096944,
+   "t_done": 1796185216.210012,
+   "reply": [
+    0,
+    "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4494.0 readback_us=2.3 commit_us=4.3 destroy_us=2549.9 fence_us=0.0 total_us=7051.0 cmd_to_effective_us=7479.8 switches=3 fails=0 shams=0 slots=1\n  switch total 7051.0 us (sync 0.4, create 4494.0, readback 2.3, commit 4.3, destroy 2549.9, fence 0.0); command->effective 7479.8 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.4 create_us=4494.0 readback_us=2.3 commit_us=4.3 destroy_us=2549.9 fence_us=0.0 total_us=7051.0",
+   "readback": "0x000003ff",
+   "total_us": 7051.0,
+   "cmd_to_effective_us": 7479.8,
+   "max_gap_ms": 20.59769630432129,
+   "trial": 1,
+   "inst": "A",
+   "stall_ms": 12.294769287109375
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185216.6869545,
+   "t_done": 1796185216.6872458,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=5010.5 readback_us=2.9 commit_us=13.0 destroy_us=3380.0 fence_us=0.0 total_us=8406.8 cmd_to_effective_us=11398.9 switches=4 fails=0 shams=0 slots=1\n  switch total 8406.8 us (sync 0.3, create 5010.5, readback 2.9, commit 13.0, destroy 3380.0, fence 0.0); command->effective 11398.9 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=5010.5 readback_us=2.9 commit_us=13.0 destroy_us=3380.0 fence_us=0.0 total_us=8406.",
+   "readback": "0x000fffff",
+   "total_us": 8406.8,
+   "cmd_to_effective_us": 11398.9,
+   "max_gap_ms": 23.227691650390625,
+   "trial": 1,
+   "inst": "A",
+   "stall_ms": 14.924764633178711
+  },
+  {
+   "token": 32,
+   "label": "to-high-half",
+   "mask": 1047552,
+   "t_send": 1796185216.2111864,
+   "t_done": 1796185216.2113817,
+   "reply": [
+    0,
+    "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=4847.6 readback_us=1.2 commit_us=3.2 destroy_us=2260.3 fence_us=0.0 total_us=7112.6 cmd_to_effective_us=8832.4 switches=3 fails=0 shams=0 slots=1\n  switch total 7112.6 us (sync 0.4, create 4847.6, readback 1.2, commit 3.2, destroy 2260.3, fence 0.0); command->effective 8832.4 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.4 create_us=4847.6 readback_us=1.2 commit_us=3.2 destroy_us=2260.3 fence_us=0.0 total_us=7112.6",
+   "readback": "0x000ffc00",
+   "total_us": 7112.6,
+   "cmd_to_effective_us": 8832.4,
+   "max_gap_ms": 21.260499954223633,
+   "trial": 1,
+   "inst": "B",
+   "stall_ms": 12.887954711914062
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185216.6907308,
+   "t_done": 1796185216.6910405,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=4748.2 readback_us=1.5 commit_us=3.2 destroy_us=2745.5 fence_us=0.0 total_us=7498.7 cmd_to_effective_us=13729.4 switches=4 fails=0 shams=0 slots=1\n  switch total 7498.7 us (sync 0.3, create 4748.2, readback 1.5, commit 3.2, destroy 2745.5, fence 0.0); command->effective 13729.4 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.3 create_us=4748.2 readback_us=1.5 commit_us=3.2 destroy_us=2745.5 fence_us=0.0 total_us=7498.7",
+   "readback": "0x000fffff",
+   "total_us": 7498.7,
+   "cmd_to_effective_us": 13729.4,
+   "max_gap_ms": 22.079944610595703,
+   "trial": 1,
+   "inst": "B",
+   "stall_ms": 13.707399368286133
+  },
+  {
+   "token": 32,
+   "label": "to-low-half",
+   "mask": 1023,
+   "t_send": 1796185217.6163344,
+   "t_done": 1796185217.616469,
+   "reply": [
+    0,
+    "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.3 create_us=4832.9 readback_us=1.0 commit_us=2.9 destroy_us=2231.1 fence_us=0.0 total_us=7068.3 cmd_to_effective_us=9821.0 switches=5 fails=0 shams=0 slots=1\n  switch total 7068.3 us (sync 0.3, create 4832.9, readback 1.0, commit 2.9, destroy 2231.1, fence 0.0); command->effective 9821.0 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=0.3 create_us=4832.9 readback_us=1.0 commit_us=2.9 destroy_us=2231.1 fence_us=0.0 total_us=7068.3",
+   "readback": "0x000003ff",
+   "total_us": 7068.3,
+   "cmd_to_effective_us": 9821.0,
+   "max_gap_ms": 20.640850067138672,
+   "trial": 2,
+   "inst": "A",
+   "stall_ms": 12.337923049926758
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185218.0948927,
+   "t_done": 1796185218.095289,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4044.2 readback_us=1.7 commit_us=3.5 destroy_us=2460.0 fence_us=0.0 total_us=6509.6 cmd_to_effective_us=9577.9 switches=6 fails=0 shams=0 slots=1\n  switch total 6509.6 us (sync 0.4, create 4044.2, readback 1.7, commit 3.5, destroy 2460.0, fence 0.0); command->effective 9577.9 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4044.2 readback_us=1.7 commit_us=3.5 destroy_us=2460.0 fence_us=0.0 total_us=6509.6",
+   "readback": "0x000fffff",
+   "total_us": 6509.6,
+   "cmd_to_effective_us": 9577.9,
+   "max_gap_ms": 21.251201629638672,
+   "trial": 2,
+   "inst": "A",
+   "stall_ms": 12.948274612426758
+  },
+  {
+   "token": 32,
+   "label": "to-high-half",
+   "mask": 1047552,
+   "t_send": 1796185217.6140025,
+   "t_done": 1796185217.6143668,
+   "reply": [
+    0,
+    "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.3 create_us=4650.6 readback_us=2.5 commit_us=4.1 destroy_us=2517.7 fence_us=0.0 total_us=7175.2 cmd_to_effective_us=7984.5 switches=5 fails=0 shams=0 slots=1\n  switch total 7175.2 us (sync 0.3, create 4650.6, readback 2.5, commit 4.1, destroy 2517.7, fence 0.0); command->effective 7984.5 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=0.3 create_us=4650.6 readback_us=2.5 commit_us=4.1 destroy_us=2517.7 fence_us=0.0 total_us=7175.2",
+   "readback": "0x000ffc00",
+   "total_us": 7175.2,
+   "cmd_to_effective_us": 7984.5,
+   "max_gap_ms": 20.901203155517578,
+   "trial": 2,
+   "inst": "B",
+   "stall_ms": 12.528657913208008
+  },
+  {
+   "token": 64,
+   "label": "back-to-full",
+   "mask": 1048575,
+   "t_send": 1796185218.0965216,
+   "t_done": 1796185218.0966527,
+   "reply": [
+    0,
+    "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4883.9 readback_us=1.0 commit_us=3.3 destroy_us=2788.0 fence_us=0.0 total_us=7676.6 cmd_to_effective_us=12157.7 switches=6 fails=0 shams=0 slots=1\n  switch total 7676.6 us (sync 0.4, create 4883.9, readback 1.0, commit 3.3, destroy 2788.0, fence 0.0); command->effective 12157.7 us"
+   ],
+   "rc": 0,
+   "reply_head": "OK mask=0x000fffff readback=0x000fffff sham=0 status=0 sync_us=0.4 create_us=4883.9 readback_us=1.0 commit_us=3.3 destroy_us=2788.0 fence_us=0.0 total_us=7676.6",
+   "readback": "0x000fffff",
+   "total_us": 7676.6,
+   "cmd_to_effective_us": 12157.7,
+   "max_gap_ms": 22.307634353637695,
+   "trial": 2,
+   "inst": "B",
+   "stall_ms": 13.935089111328125
+  }
+ ],
+ "baseline_median_itl_ms": {
+  "A": 8.302927017211914,
+  "B": 8.37254524230957
+ },
+ "server": "llama-server",
+ "trials": 3,
+ "n_tokens": 96
+}

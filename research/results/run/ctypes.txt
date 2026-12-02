@@ -1,0 +1,5 @@
+device 0 AMD Radeon 8060S Graphics gfx1151 runtime 71526333 mask_bits 20 phys 0x000fffff supported 1
+validate(0x0) -> -10 (mask 0x0 rejected (runtime would silently bind the full mask)); validate(0x100000) -> -11
+create full: readback 0x000fffff create_us 4949.1
+switch -> half: status 0 readback 0x000003ff total_us 9110.1
+switch -> full: status 0 readback 0x000fffff total_us 7464.6

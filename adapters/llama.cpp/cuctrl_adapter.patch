@@ -1,0 +1,112 @@
+--- a/ggml/src/ggml-cuda/common.cuh
++++ b/ggml/src/ggml-cuda/common.cuh
+@@ -27,6 +27,10 @@
+ #include <cassert>
+ #include <cfloat>
+ #include <cstdio>
++#ifdef __linux__
++#include <cstdlib>
++#include <dlfcn.h>
++#endif
+ #include <string>
+ #include <unordered_map>
+ #include <utility>
+@@ -1458,6 +1462,28 @@
+ 
+     int curr_stream_no = 0;
+ 
++#ifdef GGML_USE_HIP
++    // ---- ROCm-CUCtrl adapter (optional; inert unless libcuctrl_shim is loaded) ----
++    // Start the server with CUCTRL_SHIM=/path/to/libcuctrl_shim.so to enable. The CU-mask
++    // managed stream then replaces the stream returned by stream(); change masks with
++    //   cuctrl set --pid <server pid> --mask 0x3ff       (adapters/llama.cpp/README.md)
++    // llama.cpp creates several contexts per device (loading, inference, ...); each one
++    // attaches its own managed stream. The slot lives on the heap so the shim never
++    // writes through a dangling pointer, and the guard detaches when this context dies.
++    struct CuctrlGuard {
++        void ** slot = nullptr;
++        int  (*detach_fn)(void **) = nullptr;
++        ~CuctrlGuard() { if (slot) { if (detach_fn) detach_fn(slot); free(slot); } }
++    };
++    void **    cuctrl_slot       = nullptr;   // heap-allocated; holds the hipStream_t once attached
++    CuctrlGuard cuctrl_guard;
++    void *     cuctrl_lib        = nullptr;    // dlopen handle, deliberately never closed
++    int  (*cuctrl_attach_fn)(int, void **, int (*)(void *, void *, void *), void *, const void *) = nullptr;
++    int  (*cuctrl_safe_point_fn)(int) = nullptr;
++    int  (*cuctrl_detach_fn)(void **) = nullptr;
++    bool  cuctrl_tried       = false;
++#endif
++
+ #ifdef USE_CUDA_GRAPH
+     // Map from first_node_ptr to cuda_graph - allows multiple graphs per context
+     // when the computation is split across CPU/GPU (e.g., with --n-cpu-moe)
+@@ -1519,6 +1545,52 @@
+ 
+     ~ggml_backend_cuda_context();
+ 
++#ifdef GGML_USE_HIP
++    // Called by the shim after a replacement stream was created and verified: rebind
++    // this device's cuBLAS/hipBLAS handle. Returning non-zero would roll the switch back.
++    static int cuctrl_commit_cb(void * /*old_stream*/, void * new_stream, void * ud) {
++        auto * ctx = static_cast<ggml_backend_cuda_context *>(ud);
++        if (ctx->cublas_handles[ctx->device][ctx->curr_stream_no] != nullptr) {
++            CUBLAS_CHECK(cublasSetStream(ctx->cublas_handles[ctx->device][ctx->curr_stream_no], (cudaStream_t) new_stream));
++        }
++        return 0;
++    }
++
++    // Runs on the thread that submits GPU work for this device (stream() is called from
++    // there). Attach is attempted once; afterwards only the cheap safe-point call runs
++    // (one atomic load when no switch is pending).
++    void cuctrl_poll() {
++        if (!cuctrl_tried) {
++            cuctrl_tried = true;
++            const char * path = getenv("CUCTRL_SHIM");
++            if (path && path[0]) {
++                cuctrl_lib = dlopen(path, RTLD_NOW | RTLD_GLOBAL);
++                if (cuctrl_lib) {
++                    *(void **) (&cuctrl_attach_fn)     = dlsym(cuctrl_lib, "cuctrl_attach");
++                    *(void **) (&cuctrl_safe_point_fn) = dlsym(cuctrl_lib, "cuctrl_safe_point_dev");
++                    *(void **) (&cuctrl_detach_fn)     = dlsym(cuctrl_lib, "cuctrl_detach_slot");
++                    if (cuctrl_attach_fn && cuctrl_safe_point_fn) {
++                        cuctrl_slot = (void **) malloc(sizeof(void *));
++                        *cuctrl_slot = nullptr;
++                        cuctrl_guard.slot = cuctrl_slot;
++                        cuctrl_guard.detach_fn = cuctrl_detach_fn;
++                        const int rc = cuctrl_attach_fn(device, cuctrl_slot, cuctrl_commit_cb, this, nullptr);
++                        GGML_LOG_INFO("%s: cuctrl dev=%d rc=%d (%s)\n", __func__, device, rc,
++                                      rc == 0 ? "CU-mask managed stream active" : "CU-mask control disabled");
++                    } else {
++                        GGML_LOG_WARN("%s: cuctrl: %s lacks cuctrl_attach/cuctrl_safe_point_dev\n", __func__, path);
++                    }
++                } else {
++                    GGML_LOG_WARN("%s: cuctrl: dlopen(%s) failed: %s\n", __func__, path, dlerror());
++                }
++            }
++        }
++        if (cuctrl_slot != nullptr && *cuctrl_slot != nullptr) {
++            cuctrl_safe_point_fn(device);   // safe execution boundary between GPU submissions
++        }
++    }
++#endif
++
+     cudaStream_t stream(int device, int stream) {
+         if (streams[device][stream] == nullptr) {
+             ggml_cuda_set_device(device);
+@@ -1527,7 +1599,15 @@
+         return streams[device][stream];
+     }
+ 
+-    cudaStream_t stream() { return stream(device, curr_stream_no); }
++    cudaStream_t stream() {
++#ifdef GGML_USE_HIP
++        cuctrl_poll();
++        if (cuctrl_slot != nullptr && *cuctrl_slot != nullptr) {
++            return (cudaStream_t) *cuctrl_slot;
++        }
++#endif
++        return stream(device, curr_stream_no);
++    }
+ 
+     ggml_cuda_stream_context & stream_context() { return concurrent_stream_context; }
+ 

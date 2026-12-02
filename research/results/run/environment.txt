@@ -1,0 +1,9 @@
+date_utc: 2026-12-02T04:19:48Z
+kernel:   Linux 7.0.0-38-generic x86_64
+os:       Ubuntu 24.04.4 LTS
+gpu:      Marketing Name:          AMD RYZEN AI MAX+ 395 w/ Radeon 8060S;Name:                    gfx1151                            ;
+glibc:    ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+gcc:      gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake:    cmake version 3.28.3
+hip:      HIP version: 7.15.26333-0000000
+clang:    AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)

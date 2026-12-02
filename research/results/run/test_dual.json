@@ -1,0 +1,166 @@
+{
+ "timestamp_utc": "2026-12-02T04:20:01Z",
+ "checks": [
+  {
+   "check": "list shows both managed processes",
+   "ok": true,
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  0         0      - | 283066   0    pool "
+  },
+  {
+   "check": "A status: full mask",
+   "ok": true,
+   "detail": "0x000fffff"
+  },
+  {
+   "check": "B status: pool mode, full mask",
+   "ok": true,
+   "detail": "OK   pid=<pid>   abi=1   slots=1   uptime_s=1.4   safe_points=0   pending=0   channel=1   dev0=0   mode0=pool   mask0=0"
+  },
+  {
+   "check": "set A -> 0x3ff (low half)",
+   "ok": true,
+   "detail": "OK mask=0x000003ff readback=0x000003ff sham=0 status=0 sync_us=1.2 create_us=6177.1 readback_us=2.9 commit_us=0.1 destroy_us=3094.2 fence_us"
+  },
+  {
+   "check": "set B -> 0xffc00 (high half)",
+   "ok": true,
+   "detail": "OK mask=0x000ffc00 readback=0x000ffc00 sham=0 status=0 sync_us=2.0 create_us=0.0 readback_us=0.0 commit_us=0.1 destroy_us=0.0 fence_us=0.0 t"
+  },
+  {
+   "check": "A readback == 0x3ff",
+   "ok": true,
+   "detail": "0x000003ff"
+  },
+  {
+   "check": "B readback == 0xffc00",
+   "ok": true,
+   "detail": "0x000ffc00"
+  },
+  {
+   "check": "both workers observed their new masks in-process",
+   "ok": true,
+   "detail": "A=5 B=5 steps"
+  },
+  {
+   "check": "both workers' compute steps are slower on the half mask (direction)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A results bit-identical across the switch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "B results bit-identical across the switch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "illegal mask 0x0 refused (ERR -10)",
+   "ok": true,
+   "detail": "cuctrl: pid 283060: mask 0x0 rejected (runtime would silently bind the full mask)"
+  },
+  {
+   "check": "illegal mask 0xffffffff refused (ERR -11)",
+   "ok": true,
+   "detail": "cuctrl: pid 283060: mask has bits outside the physical mask"
+  },
+  {
+   "check": "illegal mask 0x100000 refused (ERR -11)",
+   "ok": true,
+   "detail": "cuctrl: pid 283060: mask has bits outside the physical mask"
+  },
+  {
+   "check": "A unchanged after refusals, fails=0",
+   "ok": true,
+   "detail": "mask=0x000003ff fails=0"
+  },
+  {
+   "check": "pool: mask outside the pool refused (ERR -40)",
+   "ok": true,
+   "detail": "cuctrl: pid 283066: not found (pool mask / device / pid)"
+  },
+  {
+   "check": "unknown pid -> error",
+   "ok": true,
+   "detail": "cuctrl: pid 999999: not found (pool mask / device / pid)"
+  },
+  {
+   "check": "concurrent set on A and B both succeed",
+   "ok": true,
+   "detail": "{'b': 0, 'a': 0}"
+  },
+  {
+   "check": "unattached device refused immediately (ERR -40)",
+   "ok": true,
+   "detail": "0.02 s cuctrl: pid 283060: not found (pool mask / device / pid)"
+  },
+  {
+   "check": "worker A paused (no safe points)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "server survives a client killed mid-wait; next set succeeds",
+   "ok": true,
+   "detail": "2.2 s"
+  },
+  {
+   "check": "A ends at full with fails=0 after the episode",
+   "ok": true,
+   "detail": "mask=0x000fffff fails=0"
+  },
+  {
+   "check": "reset A -> full",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=1 status=1 sync_us=0.0 create_us=0.0 readback_us=0.0 commit_us=0.0 destroy_u"
+  },
+  {
+   "check": "sham B (pool: same mask -> NOOP)",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=1 status=1 sync_us=0.0 create_us=0.0 readback_us=0.0 commit_us=0.0 destroy_us=0.0 fence_us=0.0 t"
+  },
+  {
+   "check": "sham A (real rebuild, same mask)",
+   "ok": true,
+   "detail": "OK mask=0x000fffff readback=0x000fffff sham=1 status=0 sync_us=0.4 create_us=6020.3 readback_us=3.4 commit_us=0.1 destroy_us=2781.6 fence_us=0.0 total_us=8805.8"
+  },
+  {
+   "check": "A's socket exists while A runs",
+   "ok": true,
+   "detail": "/run/user/<uid>/cuctrl/<pid>.sock"
+  },
+  {
+   "check": "SIGKILLed worker leaves a stale socket that list flags",
+   "ok": true,
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no"
+  },
+  {
+   "check": "list --prune removes the stale socket",
+   "ok": true,
+   "detail": "PID      DEV  MODE      MASK        READBACK    SWITCHES  FAILS  POOL | 283060   0    recreate  0x000fffff  0x000fffff  5         0      - | 283066   (stale: no"
+  },
+  {
+   "check": "control of a dead pid fails cleanly",
+   "ok": true,
+   "detail": "cuctrl: pid 283066: not found (pool mask / device / pid)"
+  },
+  {
+   "check": "graceful (SIGTERM) exit removes A's socket",
+   "ok": true,
+   "detail": "/run/user/<uid>/cuctrl/<pid>.sock"
+  },
+  {
+   "check": "A finished its loop cleanly after SIGTERM",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "step_ms": {
+  "a_full": 4.5048,
+  "a_low": 7.6982,
+  "b_full": 6.548400000000001,
+  "b_high": 9.6846
+ }
+}

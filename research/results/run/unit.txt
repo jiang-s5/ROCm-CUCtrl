@@ -1,0 +1,17 @@
+PASS validate full mask
+PASS validate low half
+PASS validate high half
+PASS validate single bit
+PASS validate discontiguous mask
+PASS reject zero mask
+PASS reject bit 20
+PASS reject all-ones (truncated by runtime)
+PASS reject bit 31
+PASS reject null caps
+PASS global: low half allowed
+PASS global: subset allowed
+PASS global: high half rejected
+PASS global: full mask rejected
+PASS strerror non-null
+PASS strerror unknown
+UNIT TESTS PASSED (0 failures)

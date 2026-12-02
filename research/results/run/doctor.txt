@@ -1,0 +1,18 @@
+ROCm-CUCtrl doctor (ABI 1)
+device 0 : AMD Radeon 8060S Graphics (gfx1151)
+  HIP runtime 71526333, driver 71526333; hipDeviceProp.multiProcessorCount=20
+  CU mask   : supported (create+readback verified); valid mask bits=20; physical mask=0x000fffff
+  mask probe (unvalidated create -> readback):
+    all-ones       req=0xffffffff -> readback=0x000fffff   (SILENTLY CHANGED by runtime -> rejected by validation)
+    zero           req=0x00000000 -> readback=0x000fffff   (SILENTLY CHANGED by runtime -> rejected by validation)
+    lowest half    req=0x000003ff -> readback=0x000003ff
+    highest half   req=0x000ffc00 -> readback=0x000ffc00
+    alternating    req=0x00055555 -> readback=0x00055555
+    one bit above  req=0x00100000 -> readback=0x000fffff   (SILENTLY CHANGED by runtime -> rejected by validation)
+  compute probe full        mask=0x000fffff :  18.54 ms  (1.00x slower than full)
+  compute probe half        mask=0x000003ff :  36.97 ms  (1.99x slower than full)
+  compute probe single-bit  mask=0x00000001 : 348.37 ms  (18.79x slower than full)
+  -> if 'half' is not ~2x slower, the kernel is not compute-bound or the mask is not enforced
+control channel: runtime dir /run/user/<uid>/cuctrl (0700); one socket per pid; peers must share the uid
+application integration: link libcuctrl_shim (or dlopen it) and call cuctrl_attach() + cuctrl_safe_point*() on the GPU submission thread. LD_PRELOAD is NOT used.
+static per-process masking without any code: ROC_GLOBAL_CU_MASK=0x3ff (runtime env; see docs/compatibility.md)
